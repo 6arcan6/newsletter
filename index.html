@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>המוסף // מהדורת שבת — 28 בדצמבר 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #F4F5F3;
+      --dot: rgba(17, 24, 39, 0.12);
+      --topbar-bg: rgba(244, 245, 243, 0.92);
+      --card: #FFFFFF;
+      --card-soft: #F9FAF8;
+      --line: #CBD0CC;
+      --line-soft: #E5E8E5;
+      --ink: #111827;
+      --ink-2: #444C47;
+      --muted: #6E7671;
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+      --accent-border: rgba(234, 88, 12, 0.35);
+      --pos: #15803D;
+      --pos-bg: rgba(21, 128, 61, 0.11);
+      --neg: #BE123C;
+      --neg-bg: rgba(190, 18, 60, 0.11);
+    }
+
+    body.dark {
+      --bg: #121417;
+      --dot: rgba(255, 255, 255, 0.10);
+      --topbar-bg: rgba(18, 20, 23, 0.92);
+      --card: #181B1F;
+      --card-soft: #1F2329;
+      --line: #2F353C;
+      --line-soft: #252A30;
+      --ink: #F1F5F4;
+      --ink-2: #B0B8B4;
+      --muted: #7F8782;
+      --accent: #FB923C;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+      --accent-border: rgba(251, 146, 60, 0.40);
+      --pos: #4ADE80;
+      --pos-bg: rgba(74, 222, 128, 0.14);
+      --neg: #FB7185;
+      --neg-bg: rgba(251, 113, 133, 0.14);
+    }
+
+    body {
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.58;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+    /* Main Wrap */
+    main { padding: 26px 0 64px; }
+
+    /* Masthead */
+    .b-head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 22px 26px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .b-head h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-top: 4px;
+    }
+
+    .b-head h1 span { color: var(--accent); }
+
+    .b-head-desc {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      margin-top: 6px;
+      max-width: 640px;
+    }
+
+    .b-spec {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+    .b-spec strong { color: var(--accent); }
+
+    /* Sections */
+    .digest-section { margin-bottom: 34px; scroll-margin-top: 76px; }
+    .digest-section.hidden { display: none; }
+
+    .b-sec-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 12px;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--accent);
+      border-radius: 4px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .b-sec-bar h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 3px 10px;
+      margin: 2px 0 10px;
+    }
+    .sub-pill.mt { margin-top: 16px; }
+
+    /* Grids & Cards */
+    .b-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .b-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .b-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .b-split { display: grid; grid-template-columns: 1.9fr 1fr; gap: 12px; margin-top: 12px; }
+
+    @media (max-width: 1020px) {
+      .b-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 880px) {
+      .b-grid-3, .b-grid-2, .b-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .b-grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .b-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease;
+    }
+    .b-card:hover { border-color: var(--accent); }
+
+    .b-tag {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.67rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+
+    .b-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 5px;
+    }
+
+    .b-card p { font-size: 0.85rem; color: var(--ink-2); }
+    .b-card ul { padding-right: 18px; font-size: 0.84rem; color: var(--ink-2); }
+    .b-card ul li { margin-bottom: 4px; }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .stat-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      margin: 6px 0 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .source-row {
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .source-link {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .source-link:hover { color: var(--accent); }
+
+    /* Model Tracker Table */
+    .table-scroll { overflow-x: auto; margin-top: 4px; }
+    table.tracker-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.tracker-table th, table.tracker-table td {
+      padding: 8px 9px;
+      text-align: right;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    table.tracker-table th {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-soft);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      margin-top: 8px;
+      background: var(--card-soft);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Culture & Leisure Unified Section (4 Internal Tabs) */
+    .culture-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 920px) { .culture-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .culture-tabs { grid-template-columns: 1fr; } }
+
+    .culture-tab {
+      font-family: inherit;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink-2);
+      transition: all 0.14s ease;
+      text-align: right;
+    }
+    .culture-tab:hover { border-color: var(--accent); color: var(--ink); }
+    .culture-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+      color: var(--ink);
+    }
+    .culture-tab-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .culture-tab-sub {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+    .culture-tab.active .culture-tab-sub { color: var(--accent); }
+    .tab-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    .culture-tab.active .tab-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .toolbar-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-row-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 4px;
+      min-width: 48px;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--card-soft);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .chip.saved-chip {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chip.saved-chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .api-pill {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--card-soft);
+      color: var(--muted);
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 840px) { .cards-grid-2 { grid-template-columns: 1fr; } }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 980px) { .cards-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .cards-grid-3 { grid-template-columns: 1fr; } }
+
+    /* Album Cards */
+    .album-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      transition: border-color 0.14s ease;
+    }
+    .album-card:hover { border-color: var(--accent); }
+    @media (max-width: 500px) { .album-card { grid-template-columns: 1fr; } }
+
+    .album-art {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    @media (max-width: 500px) { .album-art { width: 100%; height: auto; aspect-ratio: 1 / 1; } }
+
+    .album-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .album-art img.loaded { opacity: 1; }
+
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 9px;
+      background: linear-gradient(180deg, transparent 20%, rgba(15, 23, 36, 0.86) 100%);
+      z-index: 1;
+    }
+    .art-fallback .fb-band { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; color: #FDBA74; text-transform: uppercase; }
+    .art-fallback .fb-title { font-size: 0.84rem; font-weight: 700; color: #FFFFFF; line-height: 1.15; }
+
+    .album-details { display: flex; flex-direction: column; min-width: 0; }
+    .album-genre { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .album-artist { font-size: 0.86rem; font-weight: 600; color: var(--ink-2); }
+    .album-title { font-size: 1.08rem; font-weight: 700; color: var(--ink); line-height: 1.22; }
+    .album-date { font-family: 'JetBrains Mono', 'Heebo', monospace; font-size: 0.68rem; color: var(--muted); margin: 2px 0 5px; }
+    .saved-meta { font-family: 'JetBrains Mono', 'Heebo', monospace; font-size: 0.67rem; color: var(--accent); margin: -1px 0 5px; }
+    .album-desc { font-size: 0.82rem; color: var(--ink-2); margin-bottom: 9px; flex: 1; }
+
+    .actions-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .apple-btn, .spotify-btn, .save-btn, .ticket-link, .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .apple-btn { color: #FFFFFF; background: #BE123C; border: 1px solid #BE123C; }
+    .spotify-btn { color: #FFFFFF; background: #15803D; border: 1px solid #15803D; }
+    .save-btn {
+      background: var(--card-soft);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .save-btn:hover { color: var(--ink); border-color: var(--accent); }
+    .save-btn.saved {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .apple-btn:hover, .spotify-btn:hover { opacity: 0.9; }
+    .apple-btn svg, .spotify-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+    .ticket-link {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .ticket-link:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .nav-btn {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: var(--card-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.waze {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .nav-btn.waze:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    /* Dated Cards (Concerts & Exhibitions/Events) */
+    .dated-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 14px;
+      transition: border-color 0.14s ease;
+    }
+    .dated-card:hover { border-color: var(--accent); }
+    @media (max-width: 500px) { .dated-card { grid-template-columns: 1fr; } }
+
+    .date-box {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      align-self: start;
+    }
+    .date-day { font-family: 'JetBrains Mono', monospace; font-size: 1.38rem; font-weight: 700; line-height: 1.05; color: var(--ink); }
+    .date-day.range { font-size: 0.96rem; }
+    .date-month { font-size: 0.73rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+    .date-time { font-family: 'JetBrains Mono', 'Heebo', monospace; font-size: 0.65rem; color: var(--muted); margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--line-soft); width: 100%; }
+
+    .dated-body { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
+    .meta-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .city-pill {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 7px;
+    }
+    .dated-title { font-size: 1.01rem; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 4px; }
+    .dated-footer { padding-top: 8px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .venue-text { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .venue-text strong { color: var(--ink-2); font-weight: 600; }
+
+    /* Trips Cards & Weather Strip */
+    .weather-strip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+    }
+    .weather-badge {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .trip-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease;
+    }
+    .trip-card:hover { border-color: var(--accent); }
+    .trip-title { font-size: 1.03rem; font-weight: 700; line-height: 1.28; color: var(--ink); margin-bottom: 6px; }
+    .trip-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+    .spec-chip {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--card-soft);
+      border: 1px solid var(--line-soft);
+      color: var(--ink-2);
+    }
+    .spec-chip.season { background: var(--pos-bg); border-color: transparent; color: var(--pos); }
+    .stop-tip {
+      margin-top: 8px;
+      background: var(--card-soft);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+    }
+    .stop-tip strong { color: var(--ink); }
+
+    .empty-saved {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+
+    /* Markets */
+    .market-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      margin: 2px 0 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .delta-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 7px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .delta-pill.pos { background: var(--pos-bg); color: var(--pos); }
+    .delta-pill.neg { background: var(--neg-bg); color: var(--neg); }
+
+    .next-week-bar {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+    .next-week-tag {
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>המוסף // מהדורת שבת</span>
+      </div>
+
+      <div class="nav-controls">
+        <nav class="filter-group" aria-label="סינון מדורים">
+          <button class="btn active" data-filter="all" type="button">הכל</button>
+          <button class="btn" data-filter="ai" type="button">AI</button>
+          <button class="btn" data-filter="tech" type="button">טכנולוגיה והייטק</button>
+          <button class="btn" data-filter="qa" type="button">QA ידני</button>
+          <button class="btn" data-filter="culture" type="button">תרבות ופנאי</button>
+          <button class="btn" data-filter="markets" type="button">השקעות ושוק ההון</button>
+        </nav>
+
+        <button class="icon-btn" id="themeBtn" type="button" title="מצב לילה / יום">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="b-head">
+      <div>
+        <div class="b-spec"><strong>DOC //</strong> WEEKLY_DIGEST_2026.12.28</div>
+        <h1>המוסף <span>//</span> מהדורת שבת</h1>
+        <p class="b-head-desc">חדשות AI ו-Model Tracker, טכנולוגיה והייטק (3+3), QA ידני פרקטי, מדור תרבות ופנאי (אלבומים, הופעות, אירועים ותערוכות, טיולים) והשקעות ושוק ההון.</p>
+      </div>
+      <div class="b-spec">EDITION: <strong>52</strong> &nbsp;|&nbsp; SECTIONS: <strong>05</strong> &nbsp;|&nbsp; WINDOW: <strong>21–28.12</strong></div>
+    </header>
+
+    <!-- 01: AI -->
+    <section class="digest-section" id="sec-ai" data-section="ai">
+      <div class="b-sec-bar">
+        <h2><span class="sec-num">01</span><span><bdi>חדשות AI ומודלים</bdi></span></h2>
+        <span class="b-spec">AI_MODELS // MODEL_TRACKER</span>
+      </div>
+
+      <div class="b-grid-3">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">ANTHROPIC</span>
+            <h3>השקת Claude Opus 5.6 ו-Sonnet 5.6</h3>
+            <p>שיפור ניכר בקידוד סוכני, ניתוח ומחקר מדעי, לצד עדכון חוקת המודל. <span class="mono">Opus 5.6</span> שומר על אותו תמחור של קודמו.</p>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">מקור: Anthropic ↗</a>
+          </div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">OPENAI</span>
+            <h3>GPT-Ada ו-GPT-6.2 Cyber בגישה מבוקרת</h3>
+            <p>שני מודלים ייעודיים להנדסת קצה ואבטחת סייבר התקפית דרך Voyager ו-Daybreak. לרוב הארגונים <span class="mono">GPT-6.3 Astra</span> נותר הבחירה הנגישה.</p>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener noreferrer">מקור: OpenAI ↗</a>
+          </div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">FAST / AUDIO</span>
+            <h3>גל סוף שנה: Tencent, DeepSeek ו-Mistral</h3>
+            <p>Tencent שחררה את <span class="mono">Hy4.1 Flash</span>, DeepSeek את <span class="mono">V4.1 Flash 1214</span>, ו-Mistral את סדרת התמלול והדיבור <span class="mono">Voxtral 3.1</span>.</p>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://llmgateway.io/timeline" target="_blank" rel="noopener noreferrer">מקור: LLM Gateway ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="b-split">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">MODEL_TRACKER // DEC_2026</span>
+            <h3>שורה אחת לכל מודל חדש</h3>
+            <div class="table-scroll">
+              <table class="tracker-table">
+                <thead>
+                  <tr>
+                    <th>מודל / משפחה</th>
+                    <th>ספק</th>
+                    <th>תאריך</th>
+                    <th>סטטוס וזמינות</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="mono">Claude Opus 5.6</span></td><td>Anthropic</td><td class="mono">21.12.26</td><td>API / Pro</td></tr>
+                  <tr><td><span class="mono">Claude Sonnet 5.6</span></td><td>Anthropic</td><td class="mono">21.12.26</td><td>חינמי / API</td></tr>
+                  <tr><td><span class="mono">GPT-6.2 Cyber</span></td><td>OpenAI</td><td class="mono">21.12.26</td><td>Daybreak בלבד</td></tr>
+                  <tr><td><span class="mono">GPT-Ada</span></td><td>OpenAI</td><td class="mono">22.12.26</td><td>Voyager Preview</td></tr>
+                  <tr><td><span class="mono">Hy4.1 Flash</span></td><td>Tencent Cloud</td><td class="mono">24.12.26</td><td>LLM Gateway</td></tr>
+                  <tr><td><span class="mono">Voxtral 3.1</span></td><td>Mistral</td><td class="mono">21.12.26</td><td>API</td></tr>
+                  <tr><td><span class="mono">Gemini Helium</span></td><td>Google DeepMind</td><td class="mono">18.12.26</td><td>Gemini App / API</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://aireleasetracker.com/releases/december-2026" target="_blank" rel="noopener noreferrer">מקור: AI Release Tracker ↗</a>
+          </div>
+        </article>
+
+        <aside class="b-card">
+          <div>
+            <span class="b-tag">KEY_METRIC</span>
+            <div class="stat-big">331</div>
+            <h3>מודלים חדשים ב-2026</h3>
+            <p>50 מהם בדצמבר בלבד (מ-21 ספקים), לעומת 195 מודלים בכל שנת 2025.</p>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://llmgateway.io/timeline" target="_blank" rel="noopener noreferrer">מקור: LLM Gateway ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02: TECH & HIGH-TECH -->
+    <section class="digest-section" id="sec-tech" data-section="tech">
+      <div class="b-sec-bar">
+        <h2><span class="sec-num">02</span><span><bdi>טכנולוגיה והייטק</bdi></span></h2>
+        <span class="b-spec">FORMAT // 3+3</span>
+      </div>
+
+      <div class="sub-pill">טכנולוגיה, חלל, רובוטיקה ואנרגיה (3)</div>
+      <div class="b-grid-3">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">ENERGY / CHIPS</span>
+            <h3>SpaceX כשחקנית מפתח במשק החשמל ב-2027</h3>
+            <p>תחזית Jefferies מצביעה על הפיכת SpaceX לכוח מרכזי בחשמל צפון-אמריקה, במקביל לדיווחים על תוכנית רכש שבבי Nvidia בהיקף עצום.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.fool.com/investing/2026/12/25/spacex-s-reported-usd250-billion-nvidia-chip-deal-has-a-hidden-risk-investors-shouldn-t-ignore/" target="_blank" rel="noopener noreferrer">מקור: The Motley Fool ↗</a></div>
+        </article>
+        <article class="b-card">
+          <div>
+            <span class="b-tag">SPACE</span>
+            <h3>מרכזי נתונים של AI במסלול</h3>
+            <p>לאחר אישור מותנה ל-Starmind, אנליסטים מעריכים שחישוב בחלל עשוי להגיע לפוטנציאל של עד 320 מיליארד דולר בשנה.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.globenewswire.com/news-release/2026/12/26/3427485/0/en/data-centers-in-space-could-be-worth-320-billion-a-year-elon-musk-is-already-making-his-move.html" target="_blank" rel="noopener noreferrer">מקור: GlobeNewswire ↗</a></div>
+        </article>
+        <article class="b-card">
+          <div>
+            <span class="b-tag">3D PRINTING // HARDWARE</span>
+            <h3>הפנטגון חוסם רכש מדפסות תלת-ממד סיניות</h3>
+            <p>הנחיה חדשה מיישמת את סעיף 849 לחוק התקציב הביטחוני (2026) ואוסרת על הצבא האמריקאי לרכוש מדפסות שולחניות ותעשייתיות הקשורות לסין, רוסיה, איראן או צפון קוריאה — עם 3 חריגים מצומצמים.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://3dprintingindustry.com/news/pentagon-memo-blocks-purchases-of-certain-foreign-linked-3d-printers-with-three-exceptions-290653/" target="_blank" rel="noopener noreferrer">מקור: 3D Printing Industry ↗</a></div>
+        </article>
+      </div>
+
+      <div class="sub-pill mt">הייטק, מוצרי תוכנה ומגמות בתעשייה (3)</div>
+      <div class="b-grid-3">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">APPLE // SECURITY</span>
+            <h3>עדכון חובה ל-iOS ו-iPadOS 27.3.1</h3>
+            <p>אזהרה שנייה בשבוע על פרצה פעילה (<span class="mono">CVE-2026-145459</span>) שמחייבת עדכון מיידי במכשירי Apple.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://economictimes.indiatimes.com/industry/cons-products/electronics/cert-in-issues-second-high-severity-apple-warning-in-a-week-over-actively-exploited-flaw/articleshow/137103406.cms" target="_blank" rel="noopener noreferrer">מקור: Economic Times ↗</a></div>
+        </article>
+        <article class="b-card">
+          <div>
+            <span class="b-tag">ANDROID // UPDATE</span>
+            <h3>Tap to Share ו-Gemini משודרג ב-Android Auto</h3>
+            <p>עדכון דצמבר מביא שיתוף תמונות ופרטי קשר בקירוב טלפונים (בסדרות Pixel, Xiaomi 17/18 Pro, Oppo ו-Motorola — וסמסונג בהמשך), לצד סיכומי מיילים וניהול יומן בקול תוך כדי נהיגה.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.bgr.com/2355245/cool-new-features-android-phones-december-2026/" target="_blank" rel="noopener noreferrer">מקור: BGR ↗</a></div>
+        </article>
+        <article class="b-card">
+          <div>
+            <span class="b-tag">CLOUD</span>
+            <h3>HCLTech משיקה AMD AI Factory Hub</h3>
+            <p>מרכז חדש לקיצור המעבר מפיילוטים של AI לתשתיות ארגוניות מלאות בייצור.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.hcltech.com/press-releases/hcltech-launches-amd-ai-factory-hub" target="_blank" rel="noopener noreferrer">מקור: HCLTech ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: MANUAL QA -->
+    <section class="digest-section" id="sec-qa" data-section="qa">
+      <div class="b-sec-bar">
+        <h2><span class="sec-num">03</span><bdi dir="rtl">&rlm;<span dir="ltr" style="unicode-bidi: isolate;">QA</span> ידני ואיכות תוכנה</bdi></h2>
+        <span class="b-spec">WORKFLOW // PROMPT_OF_THE_WEEK</span>
+      </div>
+
+      <div class="b-grid-2">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">AZURE DEVOPS // WORKFLOW</span>
+            <h3>Actual Result לכל שלב בבדיקה ידנית זמין לכולם</h3>
+            <p>ב-Azure DevOps Test Plans אפשר לשמור תוצאה בפועל ברמת כל צעד בהרצה ידנית (GA), לצד כניסה מהירה יותר לסשנים של Exploratory Testing ו-Preview לאינטגרציית GitHub Copilot.</p>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://learn.microsoft.com/en-us/azure/devops/release-notes/features-timeline-released" target="_blank" rel="noopener noreferrer">מקור: Microsoft Learn ↗</a>
+          </div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">PROMPT_OF_THE_WEEK</span>
+            <h3>חשיפת פערים במסמך אפיון לפני פתיחת טסטים</h3>
+            <p>השתמש ב-AI לטיוטה ראשונה ושאל על חוסרים במקום לבקש "תכתוב לי את כל הבדיקות":</p>
+            <div class="prompt-box">"קרא את האפיון שלפניך. קודם תציין מה חסר או לא ברור בדרישות (אל תמציא חוקים עסקיים), ואז תפיק רשימת בדיקות חיוביות, שליליות ומקרי קצה בפורמט Excel עם צפי לתוצאה."</div>
+          </div>
+          <div class="source-row">
+            <a class="source-link" href="https://rafalpodraza.com/en/blog/ai-tools-for-software-testers" target="_blank" rel="noopener noreferrer">מקור: Rafał Podraza ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04: CULTURE & LEISURE (UNIFIED 4 TABS) -->
+    <section class="digest-section" id="sec-culture" data-section="culture">
+      <div class="b-sec-bar">
+        <h2><span class="sec-num">04</span><span><bdi>תרבות ופנאי</bdi></span></h2>
+        <span class="b-spec">ALBUMS · CONCERTS · EVENTS · TRIPS</span>
+      </div>
+
+      <div class="culture-tabs" role="tablist" aria-label="תתי-מדורים בתרבות ופנאי">
+        <button class="culture-tab active" data-tab="albums" type="button" role="tab">
+          <div>
+            <span class="culture-tab-title">💿 אלבומים חדשים</span>
+            <span class="culture-tab-sub">השקות השבוע · 18–25.12</span>
+          </div>
+          <span class="tab-badge">10</span>
+        </button>
+
+        <button class="culture-tab" data-tab="concerts" type="button" role="tab">
+          <div>
+            <span class="culture-tab-title">🎸 הופעות קרובות</span>
+            <span class="culture-tab-sub">חודש קדימה · 30.12–29.01</span>
+          </div>
+          <span class="tab-badge">16</span>
+        </button>
+
+        <button class="culture-tab" data-tab="events" type="button" role="tab">
+          <div>
+            <span class="culture-tab-title">🏛️ אירועים ותערוכות</span>
+            <span class="culture-tab-sub">מוזיאונים, פסטיבלים וירידים</span>
+          </div>
+          <span class="tab-badge">14</span>
+        </button>
+
+        <button class="culture-tab" data-tab="trips" type="button" role="tab">
+          <div>
+            <span class="culture-tab-title">🥾 טיולים וביקור</span>
+            <span class="culture-tab-sub">לשבוע הקרוב · צפון/מרכז/דרום</span>
+          </div>
+          <span class="tab-badge">9</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: ALBUMS -->
+      <div class="tab-panel active" id="panel-albums">
+        <div class="toolbar-box">
+          <div class="filter-row">
+            <div class="filter-row-left" id="albumGenreFilters">
+              <span class="filter-label">ז׳אנר:</span>
+              <button class="chip active" data-genre="all" type="button">הכל</button>
+              <button class="chip" data-genre="thrash" type="button">ת׳ראש / ספיד</button>
+              <button class="chip" data-genre="heavy" type="button">הבי / פאוור</button>
+              <button class="chip" data-genre="rock" type="button">רוק / אלטרנטיב</button>
+              <button class="chip" data-genre="other" type="button">אינדסטריאל / אטמוספירי</button>
+              <button class="chip saved-chip" data-genre="saved" type="button" id="savedChip">🔖 שמורים (<span id="savedCount">0</span>)</button>
+            </div>
+            <span class="api-pill" id="apiStatus">טוען עטיפות...</span>
+          </div>
+        </div>
+        <div class="cards-grid-2" id="albumGrid"></div>
+      </div>
+
+      <!-- TAB 2: CONCERTS -->
+      <div class="tab-panel" id="panel-concerts">
+        <div class="toolbar-box">
+          <div class="filter-row">
+            <div class="filter-row-left" id="concertGenreFilters">
+              <span class="filter-label">ז׳אנר:</span>
+              <button class="chip active" data-genre="all" type="button">הכל</button>
+              <button class="chip" data-genre="metal" type="button">מטאל / ת׳ראש</button>
+              <button class="chip" data-genre="rock" type="button">רוק / מחווה</button>
+              <button class="chip" data-genre="blues" type="button">בלוז</button>
+              <button class="chip" data-genre="classical" type="button">קלאסי / סימפוני</button>
+              <button class="chip" data-genre="folk" type="button">פולק / אינסטרומנטלי</button>
+              <button class="chip saved-chip" data-genre="saved" type="button">🔖 שמורים (<span id="savedConcertsCount">0</span>)</button>
+            </div>
+            <span class="api-pill" id="concertsCountPill">מציג 16 הופעות</span>
+          </div>
+          <div class="filter-row">
+            <div class="filter-row-left" id="concertRegionFilters">
+              <span class="filter-label">אזור:</span>
+              <button class="chip active" data-region="all" type="button">כל הארץ</button>
+              <button class="chip" data-region="north" type="button">חיפה והצפון</button>
+              <button class="chip" data-region="center" type="button">תל אביב והמרכז</button>
+              <button class="chip" data-region="jerusalem" type="button">ירושלים</button>
+              <button class="chip" data-region="south" type="button">דרום</button>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid-2" id="concertGrid"></div>
+      </div>
+
+      <!-- TAB 3: EVENTS & EXHIBITIONS -->
+      <div class="tab-panel" id="panel-events">
+        <div class="toolbar-box">
+          <div class="filter-row">
+            <div class="filter-row-left" id="eventCatFilters">
+              <span class="filter-label">קטגוריה:</span>
+              <button class="chip active" data-cat="all" type="button">הכל</button>
+              <button class="chip" data-cat="museum" type="button">מוזיאון ועיצוב</button>
+              <button class="chip" data-cat="techphoto" type="button">צילום, מדע וטק</button>
+              <button class="chip" data-cat="food" type="button">אוכל, יין ובירה</button>
+              <button class="chip" data-cat="fairs" type="button">תקליטים ווינטג׳</button>
+              <button class="chip" data-cat="nature" type="button">פרחים, טבע ואורות</button>
+              <button class="chip saved-chip" data-cat="saved" type="button">🔖 שמורים (<span id="savedEventsCount">0</span>)</button>
+            </div>
+            <span class="api-pill" id="eventsCountPill">מציג 14 אירועים ותערוכות</span>
+          </div>
+          <div class="filter-row">
+            <div class="filter-row-left" id="eventRegionFilters">
+              <span class="filter-label">אזור:</span>
+              <button class="chip active" data-region="all" type="button">כל הארץ</button>
+              <button class="chip" data-region="north" type="button">חיפה והצפון</button>
+              <button class="chip" data-region="center" type="button">תל אביב והמרכז</button>
+              <button class="chip" data-region="jerusalem" type="button">ירושלים</button>
+              <button class="chip" data-region="south" type="button">דרום</button>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid-2" id="eventGrid"></div>
+      </div>
+
+      <!-- TAB 4: TRIPS & PLACES TO VISIT -->
+      <div class="tab-panel" id="panel-trips">
+        <div class="weather-strip">
+          <span class="weather-badge">🌤️ תמונת חורף לשבוע הקרוב (תחילת ינואר 2027)</span>
+          <span>טמפרטורות חורפיות נוחות (~16–18°C בחוף ובשפלה, קריר בהרים, שמשי ונעים במדבר). בצפון — שיא זרימת מפלים אחרי גשמים; בדרום — עונה אידיאלית לקניונים ותחילת כלניות (לבדוק התרעות שיטפונות ביום גשום).</span>
+        </div>
+
+        <div class="toolbar-box">
+          <div class="filter-row">
+            <div class="filter-row-left" id="tripRegionFilters">
+              <span class="filter-label">אזור:</span>
+              <button class="chip active" data-region="all" type="button">כל הארץ</button>
+              <button class="chip" data-region="north" type="button">צפון</button>
+              <button class="chip" data-region="center" type="button">מרכז</button>
+              <button class="chip" data-region="south" type="button">דרום</button>
+              <button class="chip saved-chip" data-region="saved" type="button">🔖 שמורים (<span id="savedTripsCount">0</span>)</button>
+            </div>
+            <span class="api-pill" id="tripsCountPill">מציג 9 המלצות</span>
+          </div>
+        </div>
+        <div class="cards-grid-3" id="tripsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 05: MARKETS & INVESTMENTS -->
+    <section class="digest-section" id="sec-markets" data-section="markets">
+      <div class="b-sec-bar">
+        <h2><span class="sec-num">05</span><span><bdi>השקעות ושוק ההון</bdi></span></h2>
+        <span class="b-spec">MARKETS // 21–28.12.2026</span>
+      </div>
+
+      <div class="b-grid-4">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">US // S&amp;P 500</span>
+            <div class="market-price">7,430.93</div>
+            <div class="delta-pill pos">▲ +1.78% (18–24.12)</div>
+            <p>ראלי סוף שנה בהובלת ענקיות הטכנולוגיה, כ-5% משיא כל הזמנים.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://seekingalpha.com/article/4980374-1-minute-market-report-december-26-2026" target="_blank" rel="noopener noreferrer">מקור: Google Finance ↗</a></div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">EUROPE // STOXX 600</span>
+            <div class="market-price">659.66</div>
+            <div class="delta-pill pos">▲ +1.94% (21–28.12)</div>
+            <p>עוצמה יחסית בסקטורי הפיננסים, הבריאות והתעשייה.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://global.morningstar.com/en-gb/markets/europe-home-anti-ai-trade-has-had-good-yearand-it-looks-set-continue" target="_blank" rel="noopener noreferrer">מקור: Google Finance ↗</a></div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">GLOBAL // MSCI WORLD</span>
+            <div class="market-price">4,749.81</div>
+            <div class="delta-pill pos">▲ +1.12% (21–28.12)</div>
+            <p>עלייה שנתית של כ-6.2% (YoY) בגיבוי שווקים מפותחים מחוץ לארה״ב.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.gurufocus.com/economic_indicators/8172/msci-world-index" target="_blank" rel="noopener noreferrer">מקור: GuruFocus ↗</a></div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">ISRAEL // TA-35</span>
+            <div class="market-price">4,194.26</div>
+            <div class="delta-pill neg">▼ -0.89% (21–28.12)</div>
+            <p>התחזקות השקל (3.29 ₪) לחצה על הדואליות; הבנקים תמכו במדד.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.bizportal.co.il/capitalmarket/news/article/20055047" target="_blank" rel="noopener noreferrer">מקור: ביזפורטל ↗</a></div>
+        </article>
+      </div>
+
+      <div class="b-grid-3" style="margin-top: 12px;">
+        <article class="b-card">
+          <div>
+            <span class="b-tag">FORECAST_2027 // US</span>
+            <h3>יעדי הבנקים ל-S&amp;P 500: 8,200–9,000</h3>
+            <p>אופטימיות בסקר רויטרס למרות ריבית הפד (4.00%–4.25%). הסיכון העיקרי: חולשה ב-Guidance של ענקיות הטכנולוגיה.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://admiralmarkets.com/analytics/traders-blog/best-worst-performing-stocks-2026-sp500" target="_blank" rel="noopener noreferrer">מקור: Reuters ↗</a></div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">MACRO // EUROPE</span>
+            <h3>פיננסים ובריאות במקום ריכוזיות טק</h3>
+            <p>ירידה במחירי האנרגיה עשויה לעצור העלאות ריבית בתחילת 2027, מול חולשה מתמשכת בתעשייה הגרמנית.</p>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://wealthmanagement.bnpparibas/en/insights/market-strategy/investment-strategy-focus-december-2026.html" target="_blank" rel="noopener noreferrer">מקור: BNP Paribas ↗</a></div>
+        </article>
+
+        <article class="b-card">
+          <div>
+            <span class="b-tag">TA-35 // WEEKLY_MOVERS</span>
+            <h3>מי הוביל ומי נחלש השבוע</h3>
+            <ul>
+              <li><strong>עלו:</strong> בנקים (+0.4%, פועלים +1.1%), פאלו אלטו (+1.0%), נקסט ויז׳ן (+1.0%).</li>
+              <li><strong>ירדו:</strong> קמטק (-2.8%), טאואר (-2.5%), נובה (-2.2%), ביטוח (-1.2%).</li>
+            </ul>
+          </div>
+          <div class="source-row"><a class="source-link" href="https://www.bizportal.co.il/capitalmarket/news/article/20055047" target="_blank" rel="noopener noreferrer">מקור: ביזפורטל ↗</a></div>
+        </article>
+      </div>
+
+      <div class="next-week-bar">
+        <span class="next-week-tag">מה מחכה בשבוע הקרוב</span>
+        <span>סיום שנת המס ואיזוני סוף שנה · נתוני מקרו ראשונים של ינואר 2027 · תחילת חלון השקות האלבומים של ינואר.</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ================= SHARED HELPERS ================= */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function normText(s) { return (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+    function formatTodayShort() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getFullYear()).slice(-2)}`;
+    }
+    function loadSaved(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+    function persistSaved(key, list) {
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
+    }
+    function toggleSavedGeneric(storageKey, item) {
+      const list = loadSaved(storageKey);
+      const idx = list.findIndex((x) => x.key === item.key);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.unshift({ ...item, savedAt: new Date().toISOString(), savedLabel: formatTodayShort() });
+      }
+      persistSaved(storageKey, list);
+    }
+
+    /* ================= CULTURE SUB-TABS ================= */
+    document.querySelectorAll('.culture-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        document.querySelectorAll('.culture-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        const panel = document.getElementById(`panel-${target}`);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    /* ================= TAB 1: ALBUMS ================= */
+    const ALBUMS = [
+      { artist: 'Manntra', title: 'Wild Hunt', date: '25 בדצמבר 2026', label: 'Napalm Records', genre: 'INDUSTRIAL / FOLK METAL', filter: 'other', desc: 'ריפים כבדים וביטים אינדסטריאליים שיושבים בול על נסיעה או אימון.', grad: 'linear-gradient(145deg, #3b1d2e 0%, #1a2639 60%, #0f1724 100%)' },
+      { artist: 'Knife', title: 'Into Your Nightmare', date: '18 בדצמבר 2026', label: 'Napalm Records', genre: 'SPEED / THRASH METAL', filter: 'thrash', desc: 'ספיד ות׳ראש מטאל גרמני מהיר וחותך עם וייב אולדסקול.', grad: 'linear-gradient(145deg, #641220 0%, #2b1a2e 60%, #111116 100%)' },
+      { artist: 'Man With A Mission', title: 'The Circus', date: '25 בדצמבר 2026', label: 'Century Media', genre: 'ALT ROCK / HARD ROCK', filter: 'rock', desc: 'רוק אלטרנטיבי עתיר אנרגיה עם גרובים קצביים וסאונד אצטדיוני.', grad: 'linear-gradient(145deg, #1d3557 0%, #457b9d 55%, #0f1724 100%)' },
+      { artist: 'Skagos', title: 'Stricken', date: '25 בדצמבר 2026', label: 'Bindrune Recordings', genre: 'ATMOSPHERIC METAL', filter: 'other', desc: 'יצירות ארוכות ואטמוספריות מהסצנה הפסיפיק-נורת׳ווסטית.', grad: 'linear-gradient(145deg, #1b4332 0%, #1d3557 60%, #0d1620 100%)' },
+      { artist: 'Decimate Our Kind', title: 'The Hell in the Ordinary', date: '25 בדצמבר 2026', label: 'Independent', genre: 'THRASH METAL', filter: 'thrash', desc: 'ת׳ראש מטאל ישיר וחד שמעלה קצב בלי הקדמות מיותרות.', grad: 'linear-gradient(145deg, #7f1d1d 0%, #1f2937 60%, #0f1724 100%)' },
+      { artist: 'Black Death', title: 'Breaking the Chains of Hell', itunesArtistId: 1463082491, date: '18 בדצמבר 2026', label: 'Hells Headbangers', genre: 'HEAVY METAL', filter: 'heavy', desc: 'הבי מטאל קלאסי ולוחמני בהמשך ישיר למסורת מקליבלנד.', grad: 'linear-gradient(145deg, #5c2a1a 0%, #261f2b 60%, #12151c 100%)' },
+      { artist: 'Brother Against Brother', title: 'The Legion Awakens', date: '18 בדצמבר 2026', label: 'Frontiers Music Srl', genre: 'MELODIC HEAVY METAL', filter: 'heavy', desc: 'מטאל מלודי מהוקצע עם סולואי גיטרה נקיים והפקה חדה.', grad: 'linear-gradient(145deg, #274c77 0%, #1e2d40 60%, #0d1522 100%)' },
+      { artist: 'The Erinyes', title: 'Hide and Seek', date: '18 בדצמבר 2026', label: 'Frontiers Music Srl', genre: 'SYMPHONIC METAL / ROCK', filter: 'rock', desc: 'שיתוף פעולה סימפוני-מלודי עם שכבות שירה מרשימות.', grad: 'linear-gradient(145deg, #4a1c40 0%, #1f2a44 60%, #0e1420 100%)' },
+      { artist: 'Sonata Arctica', title: 'Live in Latin America', date: '18 בדצמבר 2026', label: 'Reigning Phoenix', genre: 'POWER METAL (LIVE)', filter: 'heavy', desc: 'הופעה חיה אנרגטית מדרום אמריקה עם הלהיטים הגדולים.', grad: 'linear-gradient(145deg, #1b3b6f 0%, #065a82 55%, #0f1724 100%)' },
+      { artist: 'Violent Testimony', title: 'Annihilate', date: '18 בדצמבר 2026', label: 'HPGD', genre: 'THRASH / DEATH METAL', filter: 'thrash', desc: 'ת׳ראש מטאל אגרסיבי וישיר עם קצב תופים מהיר.', grad: 'linear-gradient(145deg, #4c1d95 0%, #1f2937 60%, #0f1724 100%)' }
+    ];
+
+    const albumGrid = document.getElementById('albumGrid');
+    const apiStatus = document.getElementById('apiStatus');
+    const savedCountEl = document.getElementById('savedCount');
+    const LISTEN_LATER_KEY = 'digest_listen_later_v1';
+    const metaCache = {};
+    let activeGenre = 'all';
+
+    function getAlbumKey(album) { return `${normText(album.artist)}|${normText(album.title)}`; }
+    function buildWebSearchUrl(album) { return 'https://music.apple.com/il/search?term=' + encodeURIComponent(`${album.artist} ${album.title}`); }
+    function toAppUrl(httpsUrl) { return httpsUrl.replace(/^https:\/\//i, 'music://'); }
+    function normalizeRegionUrl(url) { return url ? url.replace(/music\.apple\.com\/[a-z]{2}\//i, 'music.apple.com/il/') : null; }
+    function buildSpotifyAppUrl(album) { return 'spotify:search:' + encodeURIComponent(`${album.artist} ${album.title}`); }
+    function isAlbumSaved(key) { return loadSaved(LISTEN_LATER_KEY).some((item) => item.key === key); }
+
+    function toggleSaveAlbum(album) {
+      const key = getAlbumKey(album);
+      const list = loadSaved(LISTEN_LATER_KEY);
+      const existingIdx = list.findIndex((item) => item.key === key);
+      if (existingIdx >= 0) {
+        list.splice(existingIdx, 1);
+      } else {
+        const cached = metaCache[key] || {};
+        list.unshift({
+          key,
+          artist: album.artist,
+          title: album.title,
+          date: album.date,
+          label: album.label,
+          genre: album.genre,
+          filter: album.filter,
+          desc: album.desc,
+          grad: album.grad,
+          itunesArtistId: album.itunesArtistId || null,
+          appleUrl: cached.appleUrl || album.appleUrl || toAppUrl(buildWebSearchUrl(album)),
+          artworkUrl: cached.artworkUrl || album.artworkUrl || '',
+          savedAt: new Date().toISOString(),
+          savedLabel: formatTodayShort()
+        });
+      }
+      persistSaved(LISTEN_LATER_KEY, list);
+      if (savedCountEl) savedCountEl.textContent = String(list.length);
+      renderAlbums();
+    }
+
+    function createAlbumCard(album, isSavedView) {
+      const key = getAlbumKey(album);
+      const cached = metaCache[key] || {};
+      const saved = isAlbumSaved(key);
+      const appUrl = cached.appleUrl || album.appleUrl || toAppUrl(buildWebSearchUrl(album));
+      const spotifyAppUrl = buildSpotifyAppUrl(album);
+      const artUrl = cached.artworkUrl || album.artworkUrl || '';
+      const card = document.createElement('article');
+      card.className = 'album-card';
+      card.setAttribute('data-album-key', key);
+      card.innerHTML = `
+        <div class="album-art" style="background: ${album.grad || 'linear-gradient(145deg, #274c77 0%, #0f1724 100%)'};">
+          <div class="art-fallback">
+            <span class="fb-band">${escapeHtml(album.artist)}</span>
+            <span class="fb-title">${escapeHtml(album.title)}</span>
+          </div>
+          <img class="${artUrl ? 'loaded' : ''}" ${artUrl ? `src="${escapeHtml(artUrl)}"` : ''} alt="${escapeHtml(album.artist)} - ${escapeHtml(album.title)}" loading="lazy" />
+        </div>
+        <div class="album-details">
+          <div class="album-genre">${escapeHtml(album.genre)}</div>
+          <div class="album-artist">${escapeHtml(album.artist)}</div>
+          <div class="album-title">${escapeHtml(album.title)}</div>
+          <div class="album-date">${escapeHtml(album.date)}${album.label ? ` · ${escapeHtml(album.label)}` : ''}</div>
+          ${isSavedView && album.savedLabel ? `<div class="saved-meta">נשמר ב־${escapeHtml(album.savedLabel)}</div>` : ''}
+          <p class="album-desc">${escapeHtml(album.desc)}</p>
+          <div class="actions-row">
+            <a class="apple-btn" href="${escapeHtml(appUrl)}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.91-1.03 3.04 1.1.09 2.21-.53 2.89-1.36z"/></svg>
+              <span>Apple Music ↗</span>
+            </a>
+            <a class="spotify-btn" href="${escapeHtml(spotifyAppUrl)}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              <span>Spotify ↗</span>
+            </a>
+            <button class="save-btn${saved ? ' saved' : ''}" type="button" aria-pressed="${saved ? 'true' : 'false'}">${isSavedView ? '✕ הסר' : (saved ? '✓ שמור' : '🔖 שמור')}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.save-btn').addEventListener('click', () => toggleSaveAlbum(album));
+      return card;
+    }
+
+    function renderAlbums() {
+      const savedList = loadSaved(LISTEN_LATER_KEY);
+      if (savedCountEl) savedCountEl.textContent = String(savedList.length);
+      albumGrid.innerHTML = '';
+      if (activeGenre === 'saved') {
+        const sorted = savedList.sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || ''));
+        if (sorted.length === 0) {
+          albumGrid.innerHTML = '<div class="empty-saved">עדיין לא שמרת אלבומים. לחץ על <strong>🔖 שמור</strong> בכל כרטיס אלבום כדי להוסיף אותו להיסטוריה שלך.</div>';
+          return;
+        }
+        sorted.forEach((album) => albumGrid.appendChild(createAlbumCard(album, true)));
+        return;
+      }
+      const filtered = activeGenre === 'all' ? ALBUMS : ALBUMS.filter((a) => a.filter === activeGenre);
+      filtered.forEach((album) => albumGrid.appendChild(createAlbumCard(album, false)));
+    }
+
+    document.querySelectorAll('#albumGenreFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeGenre = chip.getAttribute('data-genre');
+        document.querySelectorAll('#albumGenreFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderAlbums();
+      });
+    });
+
+    function jsonpRequest(url, timeoutMs = 8000) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__itunes_cb_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
+        const script = document.createElement('script');
+        let done = false;
+        const cleanup = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+        const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, timeoutMs);
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('error')); };
+        script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${cbName}`;
+        script.async = true;
+        document.body.appendChild(script);
+      });
+    }
+
+    function pickBestAlbumMatch(results, album) {
+      const ta = normText(album.artist);
+      const tt = normText(album.title);
+      const list = results.filter((r) => r.wrapperType === 'collection' || r.collectionName);
+      let m = list.find((r) => normText(r.artistName) === ta && (normText(r.collectionName) === tt || normText(r.collectionName).includes(tt)));
+      if (m) return m;
+      m = list.find((r) => normText(r.artistName).includes(ta) && normText(r.collectionName).includes(tt));
+      if (m) return m;
+      if (album.itunesArtistId) m = list.find((r) => normText(r.collectionName).includes(tt));
+      return m || null;
+    }
+
+    async function fetchAlbumMeta(album, country) {
+      if (album.itunesArtistId) {
+        const ld = await jsonpRequest(`https://itunes.apple.com/lookup?id=${album.itunesArtistId}&entity=album&limit=25&country=${country}`);
+        if (ld && ld.results && ld.results.length) {
+          const found = pickBestAlbumMatch(ld.results, album);
+          if (found) return found;
+        }
+      }
+      const d = await jsonpRequest(`https://itunes.apple.com/search?term=${encodeURIComponent(`${album.artist} ${album.title}`)}&media=music&entity=album&limit=10&country=${country}`);
+      return d && d.results ? pickBestAlbumMatch(d.results, album) : null;
+    }
+
+    renderAlbums();
+    (async function hydrateAlbums() {
+      let loadedCount = 0;
+      const savedList = loadSaved(LISTEN_LATER_KEY);
+      let savedDirty = false;
+      await Promise.allSettled(ALBUMS.map(async (album) => {
+        try {
+          let match = await fetchAlbumMeta(album, 'il');
+          if (!match) match = await fetchAlbumMeta(album, 'us');
+          if (!match) return;
+          const key = getAlbumKey(album);
+          const appleUrl = match.collectionViewUrl ? toAppUrl(normalizeRegionUrl(match.collectionViewUrl)) : '';
+          const artworkUrl = match.artworkUrl100 ? match.artworkUrl100.replace('100x100bb', '600x600bb') : '';
+          metaCache[key] = { appleUrl, artworkUrl };
+
+          const savedItem = savedList.find((item) => item.key === key);
+          if (savedItem) {
+            if (appleUrl && !savedItem.appleUrl) { savedItem.appleUrl = appleUrl; savedDirty = true; }
+            if (artworkUrl && !savedItem.artworkUrl) { savedItem.artworkUrl = artworkUrl; savedDirty = true; }
+          }
+
+          const cardEl = albumGrid.querySelector(`[data-album-key="${key.replace(/"/g, '\\"')}"]`);
+          const imgEl = cardEl ? cardEl.querySelector('.album-art img') : null;
+          const appLinkEl = cardEl ? cardEl.querySelector('.apple-btn') : null;
+          if (appleUrl && appLinkEl) appLinkEl.href = appleUrl;
+          if (artworkUrl && imgEl) {
+            await new Promise((res) => {
+              imgEl.onload = () => { imgEl.classList.add('loaded'); loadedCount += 1; res(); };
+              imgEl.onerror = () => res();
+              imgEl.src = artworkUrl;
+            });
+          } else if (artworkUrl) {
+            loadedCount += 1;
+          }
+        } catch {}
+      }));
+      if (savedDirty) persistSaved(LISTEN_LATER_KEY, savedList);
+      if (apiStatus) apiStatus.textContent = loadedCount > 0 ? `נטענו ${loadedCount}/${ALBUMS.length} עטיפות` : 'תצוגת עטיפות Fallback';
+    })();
+
+    /* ================= TAB 2: CONCERTS ================= */
+    const CONCERTS_KEY = 'digest_saved_concerts_v1';
+    const CONCERTS = [
+      { key: 'c-ipo-mahler-haifa', day: '30', month: 'דצמ׳', weekdayTime: 'ד׳ · 20:00', title: 'הפילהרמונית הישראלית — סימפוניה מס׳ 2 ("התחייה") של מאהלר', genreLabel: 'CLASSICAL // SYMPHONIC', genre: 'classical', city: 'חיפה', region: 'north', venue: 'אודיטוריום חיפה', price: '', desc: 'להב שני מנצח על אחת היצירות העוצמתיות ברפרטואר הסימפוני, בהשתתפות מקהלת גארי ברתיני הישראלית.', url: 'https://www.ogo.co.il/ru/event/il/haifa/2026/12/30/israel-philharmonic-or-lahav-shani-conducts-mahlers-second-symphony-sDkLp1HS5xVqmfDR3deNur' },
+      { key: 'c-piano-eilat-rock', day: '31', month: 'דצמ׳', weekdayTime: 'ה׳ · 21:30', title: 'פסטיבל הפסנתר אילת — רוקפור ושלום חנוך (קונצרט רוק)', genreLabel: 'ISRAELI ROCK // LIVE', genre: 'rock', city: 'אילת', region: 'south', venue: 'היכל הפאביליון / פארק הטרמינל', price: '', desc: 'ערב רוק בפסטיבל הפסנתר ה-28 באילת: רוקפור (21:30) וקונצרט רוק מיוחד של שלום חנוך (23:30).', url: 'https://oreldirot.com/eilat-events/' },
+      { key: 'c-argerich-vengerov', day: '04', month: 'ינו׳', weekdayTime: 'ב׳ · 20:00', title: 'מרתה ארחריץ׳ ומקסים ונגרוב — סונטות בטהובן', genreLabel: 'CLASSICAL // CHAMBER', genre: 'classical', city: 'תל אביב', region: 'center', venue: 'פסטיבל ה-90, תל אביב', price: '', desc: 'מפגש פסגה קאמרי בין הפסנתרנית האגדית לכנר הווירטואוז בסונטות לכינור ופסנתר של בטהובן (כולל "קרויצר").', url: 'https://www.ogo.co.il/en/event/il/tel-aviv/2027/01/04/90th-festival-recital-with-martha-argerich-maxim-vengerov-vCJEf6TgxoXkw5bTJeqXWK' },
+      { key: 'c-amiel-mai-blues', day: '05', month: 'ינו׳', weekdayTime: 'ג׳ · 20:30', title: 'עמיאל מאי — Back Home Blues', genreLabel: 'BLUES // ROOTS ROCK', genre: 'blues', city: 'תל אביב', region: 'center', venue: 'שבלול, קרליבך 23', price: '', desc: 'הרכב של שישה נגנים עם שתי גיטרות והאמונד בשילוב חם של בלוז, קאנטרי ורוק אמריקאי.', url: 'https://shablul.smarticket.co.il/%D7%A2%D7%9E%D7%99%D7%90%D7%9C_%D7%9E%D7%90%D7%99_/?id=4930' },
+      { key: 'c-bach-universe', day: '07', month: 'ינו׳', weekdayTime: 'ה׳ · 20:00', title: 'Bach Universe — מבאך ועד נאו-קלאסי ורוק', genreLabel: 'CLASSICAL // NEO-CLASSICAL', genre: 'classical', city: 'תל אביב', region: 'center', venue: 'הקונסרבטוריון הישראלי למוסיקה', price: '', desc: 'טריו פסנתר, כינור וצ׳לו שמחבר בין באך ושוסטקוביץ׳ לארוו פרט ומקס ריכטר.', url: 'https://www.papi.co.il/?papi_show=bravo-85743&papi_date=2027-01-07-20:00' },
+      { key: 'c-metalizer-rishon', day: '07', month: 'ינו׳', weekdayTime: 'ה׳ · 21:00', title: 'METALIZER — Heavy Metal Live Festival', genreLabel: 'HEAVY METAL // TRIBUTE', genre: 'metal', city: 'ראשון לציון', region: 'center', venue: 'מוהליבר 10, ראשון לציון', price: '', desc: 'ערב פסטיבל המוקדש לקלאסיקות ההבי מטאל בביצועים חיים ועוצמתיים על הבמה.', url: 'https://www.ogo.co.il/he/event/il/rishon-lezion/2027/01/07/metalizer-heavy-metal-live-festival-xwJKuf8PHpg9khFA4rZHkC' },
+      { key: 'c-whipped-cream-haifa', day: '08', month: 'ינו׳', weekdayTime: 'ו׳ · 20:00', title: 'להקת הקצפת — קלפטון, בלוז, רוק וסול', genreLabel: 'BLUES // CLASSIC ROCK', genre: 'blues', city: 'חיפה', region: 'north', venue: 'GIG House, אליהו חכים 6', price: '', desc: 'הופעת בלוז ורוק קלאסי עם להיטי אריק קלפטון, בי.בי. קינג ומאדי ווטרס — גיטרות חדות וגרוב חי.', url: 'https://www.ogo.co.il/he/event/il/haifa/2027/01/08/whipped-cream-band-clapton-blues-rock-and-soul-dAgHVt5TYxNe6hmPuhXd8j' },
+      { key: 'c-strident-chop', day: '09', month: 'ינו׳', weekdayTime: 'ש׳ · 20:00', title: 'ערב ת׳ראש מטאל: STRIDENT + CHOP HAMMER', genreLabel: 'THRASH METAL // LIVE', genre: 'metal', city: 'תל אביב', region: 'center', venue: 'למי רוק בר (Lemmy), פרנקל 13', price: 'מ-45 ₪', desc: 'ליין-אפ מקומי כבד ומהיר לחובבי הת׳ראש מטאל — דלתות ב-20:00 באווירת רוק-בר אינטימית.', url: 'https://www.ogo.co.il/he/event/il/tel-aviv/2027/01/09/evening-thrash-metal-with-strident-chop-hammer-29rwj7FZo1q8ThV9mFW5XR' },
+      { key: 'c-zeppelin-jlm', day: '09', month: 'ינו׳', weekdayTime: 'ש׳ · 20:30', title: 'הבלוז&בוז — מחווה ללד זפלין', genreLabel: 'ROCK TRIBUTE // BLUES', genre: 'rock', city: 'ירושלים', region: 'jerusalem', venue: 'נוקטורנו לייב, בצלאל 7', price: '80–90 ₪', desc: 'ערב מחווה חי לקלאסיקות הרוק והבלוז-רוק הגדולות של Led Zeppelin במועדון הירושלמי.', url: 'https://www.ogo.co.il/he/event/il/jerusalem/2027/01/09/blues-and-booze-tribute-led-zeppelin-3eRbM3mg2MiXimVHKSJZHK' },
+      { key: 'c-huun-huur-tu', day: '11', month: 'ינו׳', weekdayTime: 'ב׳ · 20:00', title: 'Huun-Huur-Tu — שירה גרונית ופולק מסורתי מטובה', genreLabel: 'FOLK // INSTRUMENTAL', genre: 'folk', city: 'ירושלים', region: 'jerusalem', venue: 'אולם הנרי קראון, תיאטרון ירושלים', price: '', desc: 'ההרכב הבינלאומי עטור השבחים שמפגיש כלי מיתר וכלי הקשה מסורתיים עם הרמוניות קוליות מהפנטות.', url: 'https://www.bandsintown.com/e/109199022-huun-huur-tu-at-henry-crown-hall-jerusalem-theatre?came_from=253&utm_medium=web&utm_source=city_page&utm_campaign=ticket_rsvp' },
+      { key: 'c-temple-of-rock', day: '14', month: 'ינו׳', weekdayTime: 'ה׳ · 19:30', title: 'Temple of Rock — מחוות למטאליקה, גרין דיי ורוק קלאסי', genreLabel: 'METAL / ROCK TRIBUTE', genre: 'metal', city: 'חיפה', region: 'north', venue: 'וונדרבר, חטיבת גולני 18', price: 'מ-109 ₪', desc: 'שלוש הופעות מלאות בערב אחד: Whiplash (מטאליקה), The Paranoids (גרין דיי) ו-The Chillis.', url: 'https://www.ogo.co.il/he/event/il/haifa/2027/01/14/temple-rock-tGQT6fj863u5Fr3UeW9NQb' },
+      { key: 'c-metallica-cello', day: '19', month: 'ינו׳', weekdayTime: 'ג׳ · 20:00', title: 'Metallica & Apocalyptica — מופע רוק בצ׳לו לאור נרות', genreLabel: 'SYMPHONIC METAL // CELLO', genre: 'classical', city: 'חיפה', region: 'north', venue: 'מרכז קריגר לאמנויות הבמה', price: '126 ₪', desc: 'עיבודי כלי מיתר וצ׳לו סוחפים ללהיטי Metallica ו-Apocalyptica באווירת מאות נרות.', url: 'https://www.ogo.co.il/he/event/il/haifa/2027/01/19/metallica-and-apocalyptica-rock-show-on-cellos-by-candlelight-sawCS8SkFNNrySFcVVmr91' },
+      { key: 'c-zztop-haifa', day: '21', month: 'ינו׳', weekdayTime: 'ה׳ · 20:00', title: 'ZZ TOP Tribute — Texas Rock Night', genreLabel: 'ROCK TRIBUTE // BLUES-ROCK', genre: 'rock', city: 'חיפה', region: 'north', venue: 'GIG House, אליהו חכים 6', price: '', desc: 'מחווה חיה לרוק הטקסני המחוספס ולריפי הבלוז-רוק האייקוניים של ZZ TOP (מופע ב-21:00).', url: 'https://www.ogo.co.il/he/event/il/haifa/2027/01/21/zz-top-oYKm7XHVfJTEf5DaDuWAH4' },
+      { key: 'c-telemandolin', day: '24', month: 'ינו׳', weekdayTime: 'א׳ · 20:00', title: 'Telemandolin — אלון שריאל ותזמורת הבארוק ירושלים', genreLabel: 'INSTRUMENTAL // BAROQUE', genre: 'folk', city: 'ירושלים', region: 'jerusalem', venue: 'ימק״א הבינלאומית, דוד המלך 26', price: '', desc: 'דיאלוג וירטואוזי בין מנדולינה סולו לתזמורת כלי קשת ביצירות של טלמן, האסה ובאך.', url: 'https://www.papi.co.il/?papi_show=bravo-86817&papi_event=210379' },
+      { key: 'c-hso-dvorak', day: '25', month: 'ינו׳', weekdayTime: 'ב׳ · 20:00', title: 'התזמורת הסימפונית חיפה — דבוז׳ק ורחמנינוב', genreLabel: 'CLASSICAL // SYMPHONIC', genre: 'classical', city: 'חיפה', region: 'north', venue: 'אודיטוריום חיפה', price: '', desc: 'המנצח ולדיסלב לבריק והכנר גיורא שמידט בקונצ׳רטו לכינור של דבוז׳ק וסימפוניה מס׳ 3 של רחמנינוב.', url: 'https://hso-haifa.co.il/events/%D7%A4%D7%A8%D7%9C%D7%9E%D7%9F-%D7%93%D7%91%D7%95%D7%96%D7%A7-%D7%95%D7%A8%D7%97%D7%9E%D7%A0%D7%99%D7%A0%D7%95%D7%91-%D7%95%D7%9C%D7%93%D7%99%D7%A1%D7%9C%D7%91-%D7%9C%D7%91%D7%A8%D7%99%D7%A7-2/' },
+      { key: 'c-depeche-symphony', day: '27', month: 'ינו׳', weekdayTime: 'ד׳ · 20:00', title: 'Depeche Mode Symphony — לאור מאות נרות', genreLabel: 'SYMPHONIC ROCK // TRIBUTE', genre: 'classical', city: 'תל אביב', region: 'center', venue: 'המרכז למוזיקה תל אביב-יפו', price: '', desc: 'הלהיטים הגדולים של Depeche Mode בעיבודים תזמורתיים עשירים לכלי מיתר.', url: 'https://kupatbravo.co.il/announce/87960' }
+    ];
+
+    let concertGenre = 'all';
+    let concertRegion = 'all';
+    function renderConcerts() {
+      const savedList = loadSaved(CONCERTS_KEY);
+      document.getElementById('savedConcertsCount').textContent = String(savedList.length);
+      const grid = document.getElementById('concertGrid');
+      const pill = document.getElementById('concertsCountPill');
+      grid.innerHTML = '';
+
+      const isSavedView = concertGenre === 'saved';
+      const source = isSavedView ? savedList : CONCERTS;
+      const items = source.filter((c) => {
+        const gOk = isSavedView || concertGenre === 'all' || c.genre === concertGenre;
+        const rOk = concertRegion === 'all' || c.region === concertRegion;
+        return gOk && rOk;
+      });
+      pill.textContent = isSavedView ? `${items.length} הופעות שמורות` : `מציג ${items.length} מתוך ${CONCERTS.length} הופעות`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-saved">${isSavedView ? 'עדיין לא שמרת הופעות. לחץ על <strong>🔖 שמור</strong> בכל הופעה כדי לשמור אותה.' : 'אין הופעות התואמות לשילוב הז׳אנר והאזור שבחרת.'}</div>`;
+        return;
+      }
+
+      items.forEach((c) => {
+        const isSaved = savedList.some((s) => s.key === c.key);
+        const card = document.createElement('article');
+        card.className = 'dated-card';
+        card.innerHTML = `
+          <div class="date-box">
+            <span class="date-day">${escapeHtml(c.day)}</span>
+            <span class="date-month">${escapeHtml(c.month)}</span>
+            <span class="date-time">${escapeHtml(c.weekdayTime)}</span>
+          </div>
+          <div class="dated-body">
+            <div>
+              <div class="meta-top">
+                <span class="b-tag" style="margin-bottom:0;">${escapeHtml(c.genreLabel)}</span>
+                <span class="city-pill">${escapeHtml(c.city)}</span>
+              </div>
+              <h3 class="dated-title">${escapeHtml(c.title)}</h3>
+              ${isSavedView && c.savedLabel ? `<div class="saved-meta">נשמר ב־${escapeHtml(c.savedLabel)}</div>` : ''}
+              <p class="album-desc" style="margin-bottom:0;">${escapeHtml(c.desc)}</p>
+            </div>
+            <div class="dated-footer">
+              <span class="venue-text"><strong>${escapeHtml(c.venue)}</strong>${c.price ? ` · ${escapeHtml(c.price)}` : ''}</span>
+              <div class="actions-row">
+                <button class="save-btn${isSaved ? ' saved' : ''}" type="button">${isSavedView ? '✕ הסר' : (isSaved ? '✓ שמור' : '🔖 שמור')}</button>
+                <a class="ticket-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">כרטיסים ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector('.save-btn').addEventListener('click', () => {
+          toggleSavedGeneric(CONCERTS_KEY, c);
+          renderConcerts();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#concertGenreFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        concertGenre = chip.getAttribute('data-genre');
+        document.querySelectorAll('#concertGenreFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderConcerts();
+      });
+    });
+    document.querySelectorAll('#concertRegionFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        concertRegion = chip.getAttribute('data-region');
+        document.querySelectorAll('#concertRegionFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderConcerts();
+      });
+    });
+    renderConcerts();
+
+    /* ================= TAB 3: EVENTS & EXHIBITIONS ================= */
+    const EVENTS_KEY = 'digest_saved_events_v1';
+    const EVENTS = [
+      { key: 'e-sonora-records', day: '01', month: 'ינו׳', weekdayTime: 'ו׳ · 10:00', title: 'SONORA — יריד תקליטים, אודיו ווינטג׳', catLabel: 'RECORDS // VINTAGE FAIR', cat: 'fairs', city: 'תל אביב', region: 'center', venue: 'בית המכולות, נמל יפו', price: 'כניסה חופשית ליריד', desc: 'תקליטים חדשים ויד שנייה, ציוד אודיו ו-DJ, פריטי אספנות, רטרו, אוכל ובירה מול הנמל (10:00–16:00).', url: 'https://www.ogo.co.il/he/event/il/tel-aviv/2027/01/01/sonora-record-fair-at-shipping-container-complex-sY77FstCa454cBYmgqrDe5' },
+      { key: 'e-winter-dreams-jlm', day: 'עד 31', isRange: true, month: 'ינו׳', weekdayTime: 'א׳–ה׳, מוצ״ש', title: 'Winter Dreams — פסטיבל האורות בגן הבוטני ושוק חורף', catLabel: 'BOTANICAL // LIGHTS & FOOD', cat: 'nature', city: 'ירושלים', region: 'jerusalem', venue: 'הגן הבוטני האוניברסיטאי, גבעת רם', price: '', desc: 'מסלול לילי של 2 ק״מ עם 2 מיליון נורות LED, 44 פסלי תאורה ומתחם קולינרי בניצוח השפים מושיק רוט וגיא גמזו.', url: 'https://www.winterdreams.co.il/' },
+      { key: 'e-pishpeshuk', day: '07–09', isRange: true, month: 'ינו׳', weekdayTime: 'ה׳–ש׳', title: 'יריד "פשפשוק" — תקליטים, וינטג׳ וישראליאנה', catLabel: 'VINTAGE // COLLECTIBLES', cat: 'fairs', city: 'תל אביב', region: 'center', venue: 'בית המכולות, נמל יפו', price: '', desc: 'יריד האספנות והוינטג׳ חוזר לנמל יפו ל-3 ימים של תקליטים, צעצועי רטרו, ישראליאנה ואופנת יד שנייה.', url: 'https://standby.co.il/pishpeshuk-vintage-fair-2027/' },
+      { key: 'e-noma-bar', day: 'עד 13', isRange: true, month: 'פבר׳', weekdayTime: 'מפגש 07.01', title: 'נומה בר: "מצד שני" — תערוכת איור ועיצוב', catLabel: 'MUSEUM // ILLUSTRATION', cat: 'museum', city: 'תל אביב', region: 'center', venue: 'מוזיאון תל אביב לאמנות', price: '55 ₪', desc: 'תערוכה מקיפה למאייר הבינלאומי נומה בר (ניו יורקר, גרדיאן). ב-07.01 ב-19:00 מתקיים מפגש מיוחד עם האוצר יובל סער.', url: 'https://www.ogo.co.il/en/event/il/tel-aviv/2027/01/07/meeting-at-numa-bar-exhibition-on-other-hand-gg1mJyEbYyQa9dbE6kuTsu' },
+      { key: 'e-edut-mekomit', day: 'עד 06', isRange: true, month: 'פבר׳', weekdayTime: 'ג׳/ה׳ עד 21:00', title: 'עדות מקומית 2026 + צילומי הרחוב של אלכס פרפורי', catLabel: 'PHOTOGRAPHY // MUSEUM', cat: 'techphoto', city: 'תל אביב', region: 'center', venue: 'מוזיאון ארץ ישראל (מוז״א)', price: '58 ₪', desc: 'תערוכת צילום העיתונות השנתית הגדולה בישראל, ולצדה פתיחת תערוכת צילומי הרחוב של אלכס פרפורי (מ-08.01).', url: 'https://www.happytlv.com/magazine/tel-aviv-exhibitions-january-2027' },
+      { key: 'e-lumagica-tlv', day: '09 / 23', isRange: true, month: 'ינו׳', weekdayTime: 'ש׳ · 18:00', title: 'LUMAGICA — פסטיבל האורות ושוק חורף אירופי', catLabel: 'LIGHTS // FOOD MARKET', cat: 'nature', city: 'תל אביב', region: 'center', venue: 'אמפי גני יהושע, רוקח 100', price: '', desc: 'גן טרופי מואר ביותר מ-3 מיליון נורות LED, מיצגי מים ולייזר, דוכני אוכל ושוק חורף בסגנון אירופי.', url: 'https://live.tickchak.co.il/toursandattractions/event/eBLZRZGQL' },
+      { key: 'e-design-holon', day: '11', month: 'ינו׳', weekdayTime: 'ב׳ · 17:00', title: 'The Circle — תערוכת עיצוב "Designing New Realities"', catLabel: 'DESIGN // MUSEUM', cat: 'museum', city: 'חולון', region: 'center', venue: 'מוזיאון העיצוב חולון', price: 'עד 45 ₪', desc: 'תערוכת העיצוב הבוחנת איך חשיבה מחדש על חומרים, ייצור וצריכה מעצבת את מציאות היומיום.', url: 'https://mediatheque.smarticket.co.il/en/The_Circle/?id=51781' },
+      { key: 'e-meirav-ai-art', day: 'עד 05', isRange: true, month: 'מרץ', weekdayTime: 'פתוח כל ינואר', title: 'מירב שחם: "את עדיין שם?" — אמנות דיגיטלית ו-AI', catLabel: 'DIGITAL ART // AI', cat: 'techphoto', city: 'תל אביב', region: 'center', venue: 'מוזיאון תל אביב לאמנות', price: '55 ₪', desc: 'פרויקט דיגיטלי עכשווי הבוחן קרבה אנושית בעידן המכונה דרך התכתבויות אישיות ושיחות עם בינה מלאכותית.', url: 'https://www.tamuseum.org.il/he/exhibitions-and-events/' },
+      { key: 'e-darom-adom', day: 'מאמצע', isRange: true, month: 'ינו׳', weekdayTime: 'סופ״שים', title: 'פתיחת עונת הכלניות — "דרום אדום" בנגב המערבי', catLabel: 'FLOWERS // NATURE', cat: 'nature', city: 'הנגב המערבי', region: 'south', venue: 'יערות ושמורות הנגב המערבי', price: 'פתוח בטבע', desc: 'שיא פריחת הכלניות החורפית בדרום עם מרבדים אדומים, מסלולי טיול ושוקי תוצרת מקומית בסופי השבוע.', url: 'https://hagis-tours.com/%D7%A4%D7%A1%D7%98%D7%99%D7%91%D7%9C-%D7%93%D7%A8%D7%95%D7%9D-%D7%90%D7%93%D7%95%D7%9D/' },
+      { key: 'e-weinerei-tlv', day: '16', month: 'ינו׳', weekdayTime: 'ש׳ · 18:00', title: 'WEINEREI — ערב יין ובירה ללא הגבלה + וידאו-ארט', catLabel: 'WINE & BEER // CULTURE', cat: 'food', city: 'תל אביב', region: 'center', venue: 'מטמון, דרך יפו 9', price: '79 ₪', desc: 'ערב יין ובירה בהשראת הוויינריי של ברלין — כרטיס אחד למזיגה חופשית, וידאו-ארט, מוזיקה ונשנושים.', url: 'https://www.ogo.co.il/he/event/il/tel-aviv/2027/01/16/party-wine-shop-2TMv6Ghif9z4eU9wmRgrjm' },
+      { key: 'e-haifa-rewine', day: '22', month: 'ינו׳', weekdayTime: 'ו׳ · 11:00', title: 'פסטיבל היין והבירה של חיפה | ReWine מול הים', catLabel: 'WINE & BEER FESTIVAL', cat: 'food', city: 'חיפה', region: 'north', venue: 'ימה, דוד אלעזר 10', price: '', desc: 'שישי צהריים (11:00–16:00) מול הים עם טעימות יין מהארץ ומהעולם, בירה קרה בהגשה חופשית, דוכני אוכל ויריד אומנים.', url: 'https://www.ogo.co.il/he/event/il/haifa/2027/01/22/haifa-wine-festival-or-rewine-azt9LWtKzJPi4dTksUNTgM' },
+      { key: 'e-cybertech-tlv', day: '25–27', isRange: true, month: 'ינו׳', weekdayTime: 'ב׳–ד׳', title: 'Cybertech Global TLV — כנס ותערוכת סייבר וטק', catLabel: 'TECH // EXHIBITION', cat: 'techphoto', city: 'תל אביב', region: 'center', venue: 'אקספו תל אביב, רוקח 101', price: '', desc: 'תערוכת הטכנולוגיה והסייבר הבינלאומית באקספו ת״א — ביתני סטארטאפים, הרצאות וחדשנות.', url: 'https://exposale.net/it/exhibition/cybertech-global' },
+      { key: 'e-haifa-night-draw', day: '28', month: 'ינו׳', weekdayTime: 'ה׳ · 18:00', title: 'רישום לילי בין התערוכות במוזיאון חיפה לאמנות', catLabel: 'MUSEUM // NIGHT EVENT', cat: 'museum', city: 'חיפה', region: 'north', venue: 'מוזיאון חיפה לאמנות, שבתאי לוי 26', price: '', desc: 'אירוע ערב מיוחד למבוגרים אחרי סגירת שערי המוזיאון — שיטוט ורישום מודרך בין הגלריות.', url: 'https://www.hms.org.il/%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D' },
+      { key: 'e-haifa-collectors', day: '29', month: 'ינו׳', weekdayTime: 'ו׳ · 08:30', title: 'יריד אספנים, עתיקות ווינטג׳ בחיפה', catLabel: 'VINTAGE // COLLECTIBLES', cat: 'fairs', city: 'חיפה', region: 'north', venue: 'בית אבא חושי, אבא הלל סילבר 71', price: '', desc: 'יריד בוקר חודשי לחובבי אספנות, עתיקות ופריטי וינטג׳ נדירים בחיפה.', url: 'https://www.makore.co.il/event/%D7%99%D7%A8%D7%99%D7%93-%D7%90%D7%A1%D7%A4%D7%A0%D7%99%D7%9D--d6034c6d' }
+    ];
+
+    let eventCat = 'all';
+    let eventRegion = 'all';
+    function renderEvents() {
+      const savedList = loadSaved(EVENTS_KEY);
+      document.getElementById('savedEventsCount').textContent = String(savedList.length);
+      const grid = document.getElementById('eventGrid');
+      const pill = document.getElementById('eventsCountPill');
+      grid.innerHTML = '';
+
+      const isSavedView = eventCat === 'saved';
+      const source = isSavedView ? savedList : EVENTS;
+      const items = source.filter((e) => {
+        const cOk = isSavedView || eventCat === 'all' || e.cat === eventCat;
+        const rOk = eventRegion === 'all' || e.region === eventRegion;
+        return cOk && rOk;
+      });
+      pill.textContent = isSavedView ? `${items.length} אירועים שמורים` : `מציג ${items.length} מתוך ${EVENTS.length} אירועים ותערוכות`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-saved">${isSavedView ? 'עדיין לא שמרת אירועים או תערוכות. לחץ על <strong>🔖 שמור</strong> בכל כרטיס כדי לשמור אותו.' : 'אין אירועים או תערוכות התואמים לשילוב הקטגוריה והאזור שבחרת.'}</div>`;
+        return;
+      }
+
+      items.forEach((e) => {
+        const isSaved = savedList.some((s) => s.key === e.key);
+        const card = document.createElement('article');
+        card.className = 'dated-card';
+        card.innerHTML = `
+          <div class="date-box">
+            <span class="date-day${e.isRange ? ' range' : ''}">${escapeHtml(e.day)}</span>
+            <span class="date-month">${escapeHtml(e.month)}</span>
+            <span class="date-time">${escapeHtml(e.weekdayTime)}</span>
+          </div>
+          <div class="dated-body">
+            <div>
+              <div class="meta-top">
+                <span class="b-tag" style="margin-bottom:0;">${escapeHtml(e.catLabel)}</span>
+                <span class="city-pill">${escapeHtml(e.city)}</span>
+              </div>
+              <h3 class="dated-title">${escapeHtml(e.title)}</h3>
+              ${isSavedView && e.savedLabel ? `<div class="saved-meta">נשמר ב־${escapeHtml(e.savedLabel)}</div>` : ''}
+              <p class="album-desc" style="margin-bottom:0;">${escapeHtml(e.desc)}</p>
+            </div>
+            <div class="dated-footer">
+              <span class="venue-text"><strong>${escapeHtml(e.venue)}</strong>${e.price ? ` · ${escapeHtml(e.price)}` : ''}</span>
+              <div class="actions-row">
+                <button class="save-btn${isSaved ? ' saved' : ''}" type="button">${isSavedView ? '✕ הסר' : (isSaved ? '✓ שמור' : '🔖 שמור')}</button>
+                <a class="ticket-link" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">פרטים ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector('.save-btn').addEventListener('click', () => {
+          toggleSavedGeneric(EVENTS_KEY, e);
+          renderEvents();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#eventCatFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        eventCat = chip.getAttribute('data-cat');
+        document.querySelectorAll('#eventCatFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderEvents();
+      });
+    });
+    document.querySelectorAll('#eventRegionFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        eventRegion = chip.getAttribute('data-region');
+        document.querySelectorAll('#eventRegionFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderEvents();
+      });
+    });
+    renderEvents();
+
+    /* ================= TAB 4: TRIPS & PLACES TO VISIT ================= */
+    const TRIPS_KEY = 'digest_saved_trips_v1';
+    const TRIPS = [
+      { key: 't-saar-falls', region: 'north', regionLabel: 'צפון', area: 'צפון הגולן', typeLabel: 'NATURE // WATERFALL', title: 'מפל סער ונחל סער', difficulty: 'קל–בינוני · 1.5–2 שעות', car: 'רכב רגיל', seasonTag: '🌊 זרימת חורף שוצפת', desc: 'אחד המפלים המרשימים בגולן כשהוא ניזון מגשמי החורף. אפשר ללכת כ-1.5 ק״מ בשביל הירוק או להסתפק בתצפית קצרה (חצי שעה). שימו לב לסלע רטוב ובוץ אחרי גשם.', stopTip: 'עגלת קפה ותצפית במרום גולן או כנאפה חמה בכפר מסעדה הסמוך.', mapsQuery: 'מפל סער רמת הגולן' },
+      { key: 't-mount-arbel', region: 'north', regionLabel: 'צפון', area: 'הגליל התחתון', typeLabel: 'VIEWPOINT // HERITAGE', title: 'גן לאומי הר ארבל — מצוק ותצפית', difficulty: 'קל (שביל התצפית) · 1–1.5 שעות', car: 'רכב רגיל', seasonTag: '🌤️ ראות חורפית חדה', desc: 'נוף פתוח לכנרת, לגולן ולחרמון — בימים צלולים אחרי גשם הראות חדה במיוחד. ביום רטוב מומלץ להישאר בשביל התצפית העליון (לא לרדת במצוק החלקלק).', stopTip: 'קפה ומאפה במושבה מגדל או ארוחה מול המים בטיילת טבריה.', mapsQuery: 'גן לאומי ארבל' },
+      { key: 't-zichron-hanadiv', region: 'north', regionLabel: 'צפון', area: 'דרום הכרמל', typeLabel: 'GARDENS // HISTORIC TOWN', title: 'גני רמת הנדיב ומדרחוב זכרון יעקב', difficulty: 'קל · 2–2.5 שעות', car: 'רכב רגיל', seasonTag: '🌿 ירוק חורפי ונגיש', desc: 'שילוב קליל של גנים מטופחים ושביל מעגלי קצר בטבע (כניסה חופשית לרמת הנדיב) עם שיטוט רגוע במושבה ההיסטורית — עובד מעולה גם ביום מעונן.', stopTip: 'אספרסו או טעימות יין במדרחוב המייסדים בזכרון יעקב.', mapsQuery: 'רמת הנדיב זכרון יעקב' },
+      { key: 't-sataf-springs', region: 'center', regionLabel: 'מרכז', area: 'הרי ירושלים', typeLabel: 'NATURE // SPRINGS', title: 'הסטף — טרסות עתיקות ומעיינות', difficulty: 'קל–בינוני · 1.5–2 שעות', car: 'רכב רגיל', seasonTag: '💧 מעיינות וירוק בהרים', desc: 'הליכה בין בוסתנים וטרסות חקלאיות משוחזרות אל עין סטף ועין ביכורה. שילוב יפה של נוף הררי, נקבות מים קצרות ואוויר צלול של ינואר.', stopTip: 'קפה וגבינות בחניון הסטף או חומוס חם באבו גוש בדרך חזרה.', mapsQuery: 'חניון הסטף' },
+      { key: 't-nahal-alexander', region: 'center', regionLabel: 'מרכז', area: 'השרון', typeLabel: 'NATURE // FLAT TRAIL', title: 'נחל אלכסנדר וגשר הצבים', difficulty: 'קל · 1.5–2 שעות', car: 'רכב רגיל', seasonTag: '🐢 שביל מישורי נוח', desc: 'מסלול סלול וקליל לאורך גדות הנחל הזורם בחורף, כולל תצפית על הצבים הרכים והליכה מערבה עד לשפך הנחל וחוף בית ינאי.', stopTip: 'קפה מול הים בחוף בית ינאי או מאפייה מקומית בעמק חפר.', mapsQuery: 'גשר הצבים נחל אלכסנדר' },
+      { key: 't-caesarea-port', region: 'center', regionLabel: 'מרכז', area: 'מישור החוף', typeLabel: 'HERITAGE // COASTAL', title: 'גן לאומי קיסריה והנמל העתיק', difficulty: 'קל · 2 שעות', car: 'רכב רגיל', seasonTag: '🌊 חורף דרמטי מול הים', desc: 'תיאטרון רומי, טיילת הנמל העתיק ואמת המים על קו החוף. אידיאלי ליום ינואר נעים בלי עומס החום של הקיץ.', stopTip: 'קפה או צהריים באחת המסעדות שעל קו המים בנמל קיסריה.', mapsQuery: 'גן לאומי קיסריה' },
+      { key: 't-ein-avdat', region: 'south', regionLabel: 'דרום', area: 'הר הנגב', typeLabel: 'DESERT // CANYON', title: 'גן לאומי עין עבדת', difficulty: 'קל–בינוני · 1.5–2 שעות', car: 'רכב רגיל', seasonTag: '☀️ שיא העונה במדבר', desc: 'קניון מצוקים מרשים, בריכות מים זורמות וסיכוי גבוה לפגוש יעלים. החורף הוא הזמן המושלם למדבר (ביום גשום לבדוק מבזקי רט״ג על שיטפונות).', stopTip: 'קפה וארוחת בוקר במדרשת בן גוריון או תצפית אחוזת הקבר מעל נחל צין.', mapsQuery: 'גן לאומי עין עבדת' },
+      { key: 't-mitzpe-ramon', region: 'south', regionLabel: 'דרום', area: 'מצפה רמון', typeLabel: 'VIEWPOINT // CULTURE', title: 'טיילת מצוק המכתש ורובע דרכי הבשמים', difficulty: 'קל · 2 שעות', car: 'רכב רגיל', seasonTag: '🏜️ אוויר מדברי צלול', desc: 'הליכה נינוחה על שפת מכתש רמון עם תצפיות עוצרות נשימה וביקור בגלריות, המאפיות והמבשלות של רובע דרכי הבשמים.', stopTip: 'קפה משובח או בירה מקומית ברובע דרכי הבשמים במצפה רמון.', mapsQuery: 'טיילת מכתש רמון מצפה רמון' },
+      { key: 't-shokeda-forest', region: 'south', regionLabel: 'דרום', area: 'הנגב המערבי', typeLabel: 'FLOWERS // NATURE', title: 'יער שוקדה — ניצני פריחת הכלניות', difficulty: 'קל · 1.5–2 שעות', car: 'רכב רגיל', seasonTag: '🌺 תחילת פריחת כלניות', desc: 'יער קהילתי של קק״ל (כניסה חינם) שמתחיל להתמלא בכלניות בינואר. שימו לב: קטע בדרך הנוף בין חניון הכלניות לבור מרווה בתיקון, ולבדוק הנחיות פיקוד העורף לפני יציאה.', stopTip: 'עגלות קפה ותוצרת מקומית ביישובי האזור ושדרות.', mapsQuery: 'יער שוקדה' }
+    ];
+
+    let tripRegion = 'all';
+    function buildWazeUrl(q) { return 'https://' + 'waze.com/ul?q=' + encodeURIComponent(q); }
+    function buildGMapsUrl(q) { return 'https://' + 'www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+
+    function renderTrips() {
+      const savedList = loadSaved(TRIPS_KEY);
+      document.getElementById('savedTripsCount').textContent = String(savedList.length);
+      const grid = document.getElementById('tripsGrid');
+      const pill = document.getElementById('tripsCountPill');
+      grid.innerHTML = '';
+
+      const isSavedView = tripRegion === 'saved';
+      const items = isSavedView ? savedList : (tripRegion === 'all' ? TRIPS : TRIPS.filter((t) => t.region === tripRegion));
+      pill.textContent = isSavedView ? `${items.length} טיולים שמורים` : `מציג ${items.length} מתוך ${TRIPS.length} המלצות`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="empty-saved">עדיין לא שמרת טיולים. לחץ על <strong>🔖 שמור</strong> בכל כרטיס כדי לשמור אותו לטיול הבא.</div>';
+        return;
+      }
+
+      items.forEach((t) => {
+        const isSaved = savedList.some((s) => s.key === t.key);
+        const card = document.createElement('article');
+        card.className = 'trip-card';
+        card.innerHTML = `
+          <div>
+            <div class="meta-top">
+              <span class="b-tag" style="margin-bottom:0;">${escapeHtml(t.typeLabel)}</span>
+              <span class="city-pill">${escapeHtml(t.regionLabel)} · ${escapeHtml(t.area)}</span>
+            </div>
+            <h3 class="trip-title">${escapeHtml(t.title)}</h3>
+            ${isSavedView && t.savedLabel ? `<div class="saved-meta">נשמר ב־${escapeHtml(t.savedLabel)}</div>` : ''}
+            <div class="trip-specs">
+              <span class="spec-chip season">${escapeHtml(t.seasonTag)}</span>
+              <span class="spec-chip">${escapeHtml(t.difficulty)}</span>
+              <span class="spec-chip">🚗 ${escapeHtml(t.car)}</span>
+            </div>
+            <p class="album-desc" style="margin-bottom:0;">${escapeHtml(t.desc)}</p>
+            <div class="stop-tip"><strong>☕ עצירה בדרך:</strong> ${escapeHtml(t.stopTip)}</div>
+          </div>
+          <div class="dated-footer">
+            <div class="actions-row">
+              <a class="nav-btn waze" href="${escapeHtml(buildWazeUrl(t.mapsQuery))}" target="_blank" rel="noopener noreferrer">Waze ↗</a>
+              <a class="nav-btn" href="${escapeHtml(buildGMapsUrl(t.mapsQuery))}" target="_blank" rel="noopener noreferrer">Maps ↗</a>
+            </div>
+            <button class="save-btn${isSaved ? ' saved' : ''}" type="button">${isSavedView ? '✕ הסר' : (isSaved ? '✓ שמור' : '🔖 שמור')}</button>
+          </div>
+        `;
+        card.querySelector('.save-btn').addEventListener('click', () => {
+          toggleSavedGeneric(TRIPS_KEY, t);
+          renderTrips();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#tripRegionFilters .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        tripRegion = chip.getAttribute('data-region');
+        document.querySelectorAll('#tripRegionFilters .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderTrips();
+      });
+    });
+    renderTrips();
+
+    /* ================= TOPBAR SECTION FILTER ================= */
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const sections = document.querySelectorAll('.digest-section');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach((sec) => {
+          sec.classList.toggle('hidden', !(filter === 'all' || sec.getAttribute('data-section') === filter));
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ================= DARK MODE TOGGLE ================= */
+    const themeBtn = document.getElementById('themeBtn');
+    try {
+      if (localStorage.getItem('digest_theme') === 'dark') {
+        document.body.classList.add('dark');
+        themeBtn.textContent = '☀️';
+      }
+    } catch {}
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('digest_theme', isDark ? 'dark' : 'light'); } catch {}
+    });
+  </script>
+</body>
+</html>
