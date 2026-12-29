@@ -1,4 +1,5 @@
 # Ignore everything by default to keep personal files private
 *
 !index.html
+!icon.png
 !.gitignore
