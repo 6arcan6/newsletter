@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>המוסף // מהדורת שבת — 28 בדצמבר 2026</title>
-  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2" />
   <meta name="apple-mobile-web-app-title" content="המוסף" />
-  <meta name="theme-color" content="#121417" />
+  <meta name="theme-color" content="#F4F5F3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -635,26 +635,79 @@
       border-radius: 4px;
       padding: 15px;
       display: grid;
-      grid-template-columns: 82px 1fr;
+      grid-template-columns: 108px 1fr;
       gap: 14px;
       transition: border-color 0.14s ease;
     }
     .dated-card:hover { border-color: var(--accent); }
-    @media (max-width: 500px) { .dated-card { grid-template-columns: 1fr; } }
+    @media (max-width: 500px) { .dated-card { grid-template-columns: 88px 1fr; gap: 11px; } }
 
-    .date-box {
-      background: var(--card-soft);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
+    .event-media {
+      position: relative;
+      width: 108px;
+      min-height: 122px;
       border-radius: 4px;
-      padding: 8px 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card-soft);
+      align-self: start;
+      display: block;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    @media (max-width: 500px) { .event-media { width: 88px; min-height: 106px; } }
+
+    .event-media .date-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      background: var(--card-soft);
+      border: none;
+      border-top: 3px solid var(--accent);
+      border-radius: 0;
+      padding: 10px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      align-self: start;
     }
+    @media (max-width: 500px) { .event-media .date-box { min-height: 104px; } }
+
+    .event-media img.event-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: block;
+    }
+    .event-media img.event-poster.loaded { opacity: 1; }
+
+    .date-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 3;
+      padding: 18px 6px 5px;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 20, 26, 0.88) 70%);
+      color: #FFFFFF;
+      text-align: center;
+      font-family: 'JetBrains Mono', 'Heebo', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1.2;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .event-media.has-poster .date-overlay { opacity: 1; }
+    .date-overlay .ov-accent { color: #FB923C; }
+
     .date-day { font-family: 'JetBrains Mono', monospace; font-size: 1.38rem; font-weight: 700; line-height: 1.05; color: var(--ink); }
     .date-day.range { font-size: 0.96rem; }
     .date-month { font-size: 0.73rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
@@ -1281,6 +1334,83 @@
       persistSaved(storageKey, list);
     }
 
+    /* ================= EVENT FLYER / POSTER HYDRATION ================= */
+    const POSTER_CACHE_KEY = 'digest_poster_cache_v1';
+    const POSTER_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    const hydratedTabs = { concerts: false, events: false };
+
+    function loadPosterCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || '{}');
+        return raw && typeof raw === 'object' ? raw : {};
+      } catch { return {}; }
+    }
+    function savePosterCache(cache) {
+      try { localStorage.setItem(POSTER_CACHE_KEY, JSON.stringify(cache)); } catch {}
+    }
+    function getCachedPoster(url) {
+      const entry = loadPosterCache()[url];
+      if (!entry || !entry.ts || (Date.now() - entry.ts) > POSTER_TTL_MS) return undefined;
+      return entry.img || '';
+    }
+    function applyPosterToDom(gridId, url, imgUrl) {
+      if (!imgUrl) return;
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.querySelectorAll('.event-media').forEach((media) => {
+        if (media.getAttribute('data-poster-url') !== url) return;
+        const img = media.querySelector('img.event-poster');
+        if (!img || img.classList.contains('loaded')) return;
+        img.onload = () => {
+          if (img.naturalWidth >= 90 && img.naturalHeight >= 90) {
+            img.classList.add('loaded');
+            media.classList.add('has-poster');
+          }
+        };
+        img.onerror = () => {
+          img.removeAttribute('src');
+          media.classList.remove('has-poster');
+        };
+        img.src = imgUrl;
+      });
+    }
+    async function fetchEventPosterUrl(pageUrl) {
+      try {
+        const endpoint = 'https://' + 'api.microlink.io/?url=' + encodeURIComponent(pageUrl) + '&palette=false&audio=false&video=false&iframe=false';
+        const resp = await fetch(endpoint);
+        if (!resp.ok) return '';
+        const data = await resp.json();
+        const img = data && data.data && data.data.image && data.data.image.url;
+        if (img && !/\.ico(\?|$)/i.test(img)) return img;
+        return '';
+      } catch { return ''; }
+    }
+    async function hydrateDatedPosters(tabName, gridId, items) {
+      if (hydratedTabs[tabName]) return;
+      hydratedTabs[tabName] = true;
+      const cache = loadPosterCache();
+      const missing = [];
+      items.forEach((item) => {
+        if (!item.url) return;
+        const cached = getCachedPoster(item.url);
+        if (cached === undefined) {
+          missing.push(item.url);
+        } else if (cached) {
+          applyPosterToDom(gridId, item.url, cached);
+        }
+      });
+      const batchSize = 4;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const chunk = missing.slice(i, i + batchSize);
+        await Promise.allSettled(chunk.map(async (url) => {
+          const imgUrl = await fetchEventPosterUrl(url);
+          cache[url] = { img: imgUrl, ts: Date.now() };
+          if (imgUrl) applyPosterToDom(gridId, url, imgUrl);
+        }));
+        savePosterCache(cache);
+      }
+    }
+
     /* ================= CULTURE SUB-TABS ================= */
     document.querySelectorAll('.culture-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -1290,6 +1420,8 @@
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         const panel = document.getElementById(`panel-${target}`);
         if (panel) panel.classList.add('active');
+        if (target === 'concerts') hydrateDatedPosters('concerts', 'concertGrid', CONCERTS);
+        if (target === 'events') hydrateDatedPosters('events', 'eventGrid', EVENTS);
       });
     });
 
@@ -1550,14 +1682,19 @@
 
       items.forEach((c) => {
         const isSaved = savedList.some((s) => s.key === c.key);
+        const cachedPoster = getCachedPoster(c.url) || '';
         const card = document.createElement('article');
         card.className = 'dated-card';
         card.innerHTML = `
-          <div class="date-box">
-            <span class="date-day">${escapeHtml(c.day)}</span>
-            <span class="date-month">${escapeHtml(c.month)}</span>
-            <span class="date-time">${escapeHtml(c.weekdayTime)}</span>
-          </div>
+          <a class="event-media" data-poster-url="${escapeHtml(c.url)}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="פלייר ופרטי ההופעה">
+            <div class="date-box">
+              <span class="date-day">${escapeHtml(c.day)}</span>
+              <span class="date-month">${escapeHtml(c.month)}</span>
+              <span class="date-time">${escapeHtml(c.weekdayTime)}</span>
+            </div>
+            <img class="event-poster" alt="${escapeHtml(c.title)}" loading="lazy" />
+            <div class="date-overlay"><span class="ov-accent">${escapeHtml(c.day)} ${escapeHtml(c.month)}</span> · ${escapeHtml(c.weekdayTime)}</div>
+          </a>
           <div class="dated-body">
             <div>
               <div class="meta-top">
@@ -1582,6 +1719,7 @@
           renderConcerts();
         });
         grid.appendChild(card);
+        if (cachedPoster) applyPosterToDom('concertGrid', c.url, cachedPoster);
       });
     }
 
@@ -1647,14 +1785,19 @@
 
       items.forEach((e) => {
         const isSaved = savedList.some((s) => s.key === e.key);
+        const cachedPoster = getCachedPoster(e.url) || '';
         const card = document.createElement('article');
         card.className = 'dated-card';
         card.innerHTML = `
-          <div class="date-box">
-            <span class="date-day${e.isRange ? ' range' : ''}">${escapeHtml(e.day)}</span>
-            <span class="date-month">${escapeHtml(e.month)}</span>
-            <span class="date-time">${escapeHtml(e.weekdayTime)}</span>
-          </div>
+          <a class="event-media" data-poster-url="${escapeHtml(e.url)}" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" title="פלייר ופרטי האירוע">
+            <div class="date-box">
+              <span class="date-day${e.isRange ? ' range' : ''}">${escapeHtml(e.day)}</span>
+              <span class="date-month">${escapeHtml(e.month)}</span>
+              <span class="date-time">${escapeHtml(e.weekdayTime)}</span>
+            </div>
+            <img class="event-poster" alt="${escapeHtml(e.title)}" loading="lazy" />
+            <div class="date-overlay"><span class="ov-accent">${escapeHtml(e.day)} ${escapeHtml(e.month)}</span></div>
+          </a>
           <div class="dated-body">
             <div>
               <div class="meta-top">
@@ -1679,6 +1822,7 @@
           renderEvents();
         });
         grid.appendChild(card);
+        if (cachedPoster) applyPosterToDom('eventGrid', e.url, cachedPoster);
       });
     }
 
